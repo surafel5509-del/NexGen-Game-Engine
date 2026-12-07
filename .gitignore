@@ -1,0 +1,30 @@
+# ===== Build artifacts =====
+/build/
+/out/
+/build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+
+# ===== Android / Gradle =====
+.gradle/
+platform/android/app/build/
+platform/android/.gradle/
+local.properties
+captures/
+.externalNativeBuild/
+
+# ===== Editor / OS =====
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== CMake user presets =====
+CMakeUserPresets.json
+
+# ===== Logs =====
+*.log

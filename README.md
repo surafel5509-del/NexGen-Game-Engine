@@ -1,5 +1,16 @@
 # NextGen-Game-Engine
 
+> **Status — Phase 1 (Project Foundation) COMPLETE & VERIFIED on host.**
+> A native C++20 engine core (version + lifecycle + logging) builds and passes
+> unit tests on Linux/macOS/Windows via CMake, and an Android app communicates
+> with it through JNI to display the engine version. The full Android APK build
+> requires the Android SDK/NDK (not present in CI sandboxes). See
+> [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md) and
+> [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+>
+> Architecture, ADRs, dependency diagram, and the roadmap live in
+> [`docs/`](docs/).
+
 MASTER PROJECT PROMPT
 
 NEXTGEN 2D GAME ENGINE
