@@ -6,7 +6,7 @@ roadmap entry. Phase 1 is complete (see `PHASE1_PLAN.md`).
 | Phase | Theme | Key deliverables | Status |
 |---|---|---|---|
 | **1** | Project Foundation | Repo, build config, C++ core, JNI, APK shows version | **Done (host-verified)** |
-| 2 | Graphics Foundation | GLES 3.0 init, render loop, shaders, textures, first sprite | Planned |
+| **2** | Graphics Foundation | Renderer abstraction, Software + GLES backends, sprite batching, camera, first sprite | **In progress (Software backend done & verified; GLES pending device)** |
 | 3 | Engine Core | ECS, Transform, Scene, Events, Input | Planned |
 | 4 | Game Systems | Physics (Box2D), Animation, Audio, Particles | Planned |
 | 5 | Visual Editor | Viewport, Hierarchy, Inspector, Asset browser, scene editing | Planned |
@@ -17,17 +17,22 @@ roadmap entry. Phase 1 is complete (see `PHASE1_PLAN.md`).
 
 ---
 
-## Phase 1 → 2 handoff (next task)
+## Phase 2 → 3 handoff (next task)
 
-When Phase 2 starts, the immediate work is:
+Phase 2 delivered the rendering *abstraction* and a verifiable software backend.
+Phase 3 (Engine Core) should:
 
-1. Add `engine/renderer` with a `Renderer` **interface** (abstraction per
-   ADR-0003) and a `GLRenderer` backend under `integrations/`/`renderer`.
-2. Add a `platform` surface (EGL on Android, GLFW/SDL on host) so the renderer
-   can acquire a context without leaking platform code into `engine/`.
-3. Render a single textured sprite from a loaded texture; verify on host
-   (swiftshader/llvmpipe) and on device.
-4. Add `renderer_test.cpp` (context init + clear + draw) to `tests/`.
+1. Add `engine/ecs` with `Entity`, a `ComponentRegistry`, and a `Transform`
+   component (built on `core/math`).
+2. Add `engine/scene` to hold entities + hierarchy and serialize them (leveraging
+   the renderer only via draw commands, never by importing engine internals).
+3. Add `engine/input` (touch/keyboard/gamepad) with remappable action bindings.
+4. Wire a minimal frame loop in the editor/runtime that updates ECS and asks the
+   `Renderer` to draw, so the existing `GameLoop` drives real simulation steps.
+5. Extend `tests/` with ECS/scene/input unit tests.
+
+The GLES backend written in Phase 2 should be device-verified (emulator or phone)
+before it is wired into the Android APK build.
 
 ---
 

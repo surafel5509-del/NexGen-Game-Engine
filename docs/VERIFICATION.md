@@ -10,18 +10,31 @@ This document records exactly what is verified, where, and how to reproduce it.
 | Check | Command | Result |
 |---|---|---|
 | Configure host build | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug` | ✅ success |
-| Compile engine + tests | `cmake --build build -j` | ✅ success |
-| Unit tests (CTest) | `ctest --test-dir build --output-on-failure` | ✅ **51 checks, 0 failures** |
+| Compile engine + renderer + tests | `cmake --build build -j` | ✅ success |
+| Unit tests (CTest) | `ctest --test-dir build --output-on-failure` | ✅ **116 checks, 0 failures** |
 | Engine version | `Engine::current()` → `0.1.0-alpha` | ✅ |
 | Version parsing/ordering | SemVer tests | ✅ |
 | Engine lifecycle | initialize→Running, shutdown→Shutdown | ✅ |
-| JNI source compiles? | **Not built here** (no `<jni.h>`/NDK) | ⚠️ see §3 |
+| Core math (Vec2/3, Mat4 ortho, Color) | `math_test` | ✅ |
+| Fixed-timestep loop | `game_loop_*` | ✅ |
+| Camera world→screen mapping | `camera_*` | ✅ |
+| Sprite batching (texture-run grouping) | `sprite_batch_*` | ✅ |
+| Texture/Shader managers (de-dup) | `texture_manager_*`, `shader_manager_*` | ✅ |
+| **First rendered sprite (rasterized)** | `software_renderer_draws_sprite` | ✅ pixel-verified |
+| GLES backend compiles? | **Not built here** (no `<GLES3/gl3.h>`/NDK) | ⚠️ see §3 |
 
 Reproduce:
 ```bash
 ./scripts/build_host.sh Debug
 ./scripts/test_host.sh
 ```
+
+**Pixel-level proof of the first sprite:** `software_renderer_draws_sprite` creates a
+2×2 red texture, draws a 32×32 sprite centered in a 64×64 framebuffer via the
+`SpriteBatcher`, then reads back the framebuffer and asserts the center pixel is
+red (255,0,0,255) and an outside pixel is still the black clear color. This
+exercises the full pipeline (camera → batch → vertices → rasterize → framebuffer)
+without a GPU.
 
 ---
 
@@ -44,16 +57,20 @@ All use the dependency-free harness in `tests/test_framework.h`.
 ## 3. What is NOT verifiable in this sandbox (honest status)
 
 The following are **written and reviewed** but **not compiled/run here** because
-the sandbox has no JDK, Android SDK, or NDK:
+the sandbox has no JDK, Android SDK, NDK, or GPU/GLES headers:
 
 - `platform/android/jni/engine_jni.cpp` (needs `<jni.h>` from NDK).
 - `platform/android/app/...` Kotlin sources (needs Kotlin/AGP).
-- The produced APK and on-device JNI call.
+- `engine/renderer/src/gles/gles_renderer.cpp` (needs `<GLES3/gl3.h>`, NDK only;
+  gated behind `NEXGEN_ENABLE_GLES`).
+- The produced APK, on-device JNI call, and on-device GLES render.
 
 These are verified on a machine with the Android toolchain via
 `scripts/build_android.sh debug` + `adb install` (see `ANDROID_ENV.md`). The JNI
-function signatures in `engine_jni.cpp` are kept minimal and strictly matched to
-`EngineBridge.kt`, which is the standard, low-risk JNI pattern.
+signatures in `engine_jni.cpp` are kept minimal and strictly matched to
+`EngineBridge.kt`. The GLES backend mirrors the verified `SoftwareRenderer`
+behavior (same vertex layout, same src-over blend) and is written to the GLES 3.0
+spec; it must be device-verified before being wired into the APK build.
 
 ---
 

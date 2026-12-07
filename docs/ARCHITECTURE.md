@@ -61,7 +61,7 @@ These derive directly from the master prompt's architectural rules:
 | `core` | App lifecycle, version, logging, time, events, error handling, config | **Implemented**: version, lifecycle, logging |
 | `ecs` | Entities, components, transform, component registry, serialization hooks | Planned (Phase 3) |
 | `scene` | Scene create/load/switch, hierarchy, prefabs, validation | Planned (Phase 3) |
-| `renderer` | `Renderer` interface, GL ES 3.0 backend, batching, cameras, shaders | Planned (Phase 2) |
+| `renderer` | `Renderer` interface + **Software (CPU) backend** + **GLES 3.0 backend**, sprite batching, cameras, shaders | **Implemented (host: Software backend + tests; GLES written, NDK-only)** |
 | `physics` | Box2D integration, colliders, raycast, layers, callbacks | Planned (Phase 4) |
 | `animation` | Sprite-sheet/frame anim, state machines, keyframes, blending | Planned (Phase 4) |
 | `audio` | SFX/music, mixer, sources/listeners, streaming | Planned (Phase 4) |
@@ -126,17 +126,30 @@ See `MODULE_DEPENDENCIES.md` for the diagram and the integration seams
 
 ---
 
-## 7. What Phase 1 actually contains
+## 7. What is implemented so far
 
-- `engine/core`: `Version` (SemVer), `Logger` (leveled, logcat/stderr),
-  `Engine` lifecycle state machine, `NEXGEN_API` export macro, build-config
-  detection.
-- `platform/android/jni`: JNI functions returning engine name/version and
-  initializing the engine.
-- `platform/android/app`: Kotlin `EngineBridge` + `MainActivity` that displays
-  the native version through JNI.
-- `tests/`: host-buildable unit tests (version parsing/ordering, engine lifecycle).
-- Build: host CMake + Android Gradle/CMake (NDK).
+**Phase 1 — engine core (`engine/core`)**
+- `Version` (SemVer), `Logger` (leveled, logcat/stderr), `Engine` lifecycle
+  state machine, `NEXGEN_API` export macro, build-config detection.
+
+**Phase 2 — rendering foundation (`engine/renderer`)**
+- `Renderer` abstraction (ADR-0003) with `beginFrame`/`drawQuads`/`endFrame`.
+- `OrthographicCamera2D`, `SpriteBatcher` (texture-run grouping), `TextureManager`,
+  `ShaderManager`, sprite GLSL ES 3.00 sources.
+- `SoftwareRenderer`: CPU rasterizer (verifiable headless — the "first rendered
+  sprite" is pixel-tested on host).
+- `GLRenderer`: OpenGL ES 3.0 backend (compiled only under the NDK toolchain).
+- `core/math` (Vec2/3, Mat4, Color, Rect) and `core/loop` (Clock, GameLoop).
+
+**Android**
+- `platform/android/jni` + `platform/android/app`: Kotlin `EngineBridge` +
+  `MainActivity` showing the native version through JNI (Phase 1 APK baseline; the
+  renderer is wired into the Android native build in the editor/viewport phase).
+
+**Tests**
+- Host-buildable unit tests: version, engine lifecycle, math, loop, camera,
+  sprite batching, texture/shader managers, software renderer. **116 checks, 0
+  failures** on the Linux host.
 
 Everything else in this document is the target shape, not yet implemented, and is
 marked **Planned**.

@@ -32,6 +32,7 @@ option(NEXGEN_BUILD_TESTS "Build unit/integration tests" ON)
 
 # --- Engine modules ---------------------------------------------------------
 add_subdirectory(engine/core)
+add_subdirectory(engine/renderer)
 
 # --- Tests ------------------------------------------------------------------
 if(NEXGEN_BUILD_TESTS)

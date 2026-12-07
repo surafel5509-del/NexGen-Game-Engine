@@ -9,6 +9,8 @@ add_library(nexgen_core STATIC
     src/version.cpp
     src/logging.cpp
     src/engine.cpp
+    src/loop/clock.cpp
+    src/loop/game_loop.cpp
 )
 
 add_library(nexgen::core ALIAS nexgen_core)

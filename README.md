@@ -1,11 +1,17 @@
 # NextGen-Game-Engine
 
-> **Status — Phase 1 (Project Foundation) COMPLETE & VERIFIED on host.**
-> A native C++20 engine core (version + lifecycle + logging) builds and passes
-> unit tests on Linux/macOS/Windows via CMake, and an Android app communicates
-> with it through JNI to display the engine version. The full Android APK build
-> requires the Android SDK/NDK (not present in CI sandboxes). See
-> [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md) and
+> **Status — Phase 1 COMPLETE (verified) · Phase 2 IN PROGRESS (verified on host).**
+> - **Phase 1:** native C++20 engine core (version + lifecycle + logging) builds and
+>   passes unit tests via CMake; an Android app talks to it over JNI to show the
+>   engine version.
+> - **Phase 2 (Graphics Foundation):** a backend-agnostic `Renderer` abstraction
+>   (ADR-0003) with a **CPU SoftwareRenderer** (verified — it rasterizes a real
+>   sprite into a framebuffer) plus a **GLES 3.0 backend** (written, compiled only
+>   inside the NDK). Math, camera, sprite batching, and resource managers are in
+>   and tested (**116 checks, 0 failures** on host).
+>
+> The full Android APK build (GLES on-device) needs the Android SDK/NDK, not
+> present in this sandbox. See [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md) and
 > [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 >
 > Architecture, ADRs, dependency diagram, and the roadmap live in
