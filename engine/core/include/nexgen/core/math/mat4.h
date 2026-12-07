@@ -3,6 +3,8 @@
 
 #include "nexgen/core/math/vec3.h"
 
+#include <cmath>
+
 namespace nexgen {
 namespace core {
 namespace math {
@@ -64,6 +66,18 @@ struct Mat4 {
         r.m[13] = -(top + bottom) / (top - bottom);
         r.m[14] = -(far + near) / (far - near);
         r.m[15] = 1.0f;
+        return r;
+    }
+
+    // Rotation about the Z axis (sufficient for 2D). Column-major.
+    static Mat4 rotateZ(float angleRad) {
+        const float c = std::cos(angleRad);
+        const float s = std::sin(angleRad);
+        Mat4 r;
+        r.m[0] = c;  r.m[1] = s;  r.m[2] = 0.0f; r.m[3] = 0.0f;
+        r.m[4] = -s; r.m[5] = c;  r.m[6] = 0.0f; r.m[7] = 0.0f;
+        r.m[8] = 0.0f; r.m[9] = 0.0f; r.m[10] = 1.0f; r.m[11] = 0.0f;
+        r.m[12] = 0.0f; r.m[13] = 0.0f; r.m[14] = 0.0f; r.m[15] = 1.0f;
         return r;
     }
 };

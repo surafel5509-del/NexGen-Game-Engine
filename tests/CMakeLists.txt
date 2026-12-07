@@ -6,7 +6,9 @@ file(GLOB_RECURSE NEXGEN_TEST_SOURCES
 )
 
 add_executable(nexgen_tests ${NEXGEN_TEST_SOURCES})
-target_link_libraries(nexgen_tests PRIVATE nexgen::core nexgen::renderer)
+target_link_libraries(nexgen_tests PRIVATE nexgen::core nexgen::renderer
+                                         nexgen::ecs nexgen::serialization
+                                         nexgen::scene nexgen::input)
 target_include_directories(nexgen_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_test(NAME nexgen_core_tests COMMAND nexgen_tests)

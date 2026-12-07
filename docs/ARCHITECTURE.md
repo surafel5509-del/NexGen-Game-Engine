@@ -59,18 +59,18 @@ These derive directly from the master prompt's architectural rules:
 | Module | Responsibility | Status (Phase 1) |
 |---|---|---|
 | `core` | App lifecycle, version, logging, time, events, error handling, config | **Implemented**: version, lifecycle, logging |
-| `ecs` | Entities, components, transform, component registry, serialization hooks | Planned (Phase 3) |
-| `scene` | Scene create/load/switch, hierarchy, prefabs, validation | Planned (Phase 3) |
+| `ecs` | `World` (entities, type-erased components, hierarchy), `Transform`, `Name` | **Implemented (host-verified)** |
+| `scene` | `Scene` + `SceneManager`, hierarchy, versioned JSON serialization | **Implemented (host-verified)** |
 | `renderer` | `Renderer` interface + **Software (CPU) backend** + **GLES 3.0 backend**, sprite batching, cameras, shaders | **Implemented (host: Software backend + tests; GLES written, NDK-only)** |
 | `physics` | Box2D integration, colliders, raycast, layers, callbacks | Planned (Phase 4) |
 | `animation` | Sprite-sheet/frame anim, state machines, keyframes, blending | Planned (Phase 4) |
 | `audio` | SFX/music, mixer, sources/listeners, streaming | Planned (Phase 4) |
-| `input` | Touch/multi-touch, keyboard, mouse, gamepad, remappable actions | Planned (Phase 3) |
+| `input` | Keyboard, multi-touch, gamepad, remappable action bindings | **Implemented (host-verified)** |
 | `particles` | Emitters, lifetime/velocity/gravity, color, presets | Planned (Phase 4) |
 | `ui` | Buttons/text/images, layouts/anchors, navigation, animation | Planned (Phase 5+) |
 | `assets` | Import pipeline, metadata, caching, dup/missing detection | Planned |
 | `scripting` | Stable Lua-based API, entity callbacks, safe error handling | Planned (Phase 6) |
-| `serialization` | Versioned save/load of scenes, entities, projects | Planned |
+| `serialization` | JSON reader/writer; versioned scene save/load | **Implemented (host-verified)** |
 | `platform` | OS abstractions (threads, file IO, windowing) | Minimal/Planned |
 
 ---

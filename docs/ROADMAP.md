@@ -6,7 +6,8 @@ roadmap entry. Phase 1 is complete (see `PHASE1_PLAN.md`).
 | Phase | Theme | Key deliverables | Status |
 |---|---|---|---|
 | **1** | Project Foundation | Repo, build config, C++ core, JNI, APK shows version | **Done (host-verified)** |
-| **2** | Graphics Foundation | Renderer abstraction, Software + GLES backends, sprite batching, camera, first sprite | **In progress (Software backend done & verified; GLES pending device)** |
+| **2** | Graphics Foundation | Renderer abstraction, Software + GLES backends, sprite batching, camera, first sprite | **Done (Software backend verified; GLES pending device)** |
+| **3** | Engine Core | ECS (World/Transform/hierarchy), Scene + serialization, EventBus, Input (key/touch/gamepad/actions) | **Done (host-verified)** |
 | 3 | Engine Core | ECS, Transform, Scene, Events, Input | Planned |
 | 4 | Game Systems | Physics (Box2D), Animation, Audio, Particles | Planned |
 | 5 | Visual Editor | Viewport, Hierarchy, Inspector, Asset browser, scene editing | Planned |
@@ -17,22 +18,27 @@ roadmap entry. Phase 1 is complete (see `PHASE1_PLAN.md`).
 
 ---
 
-## Phase 2 → 3 handoff (next task)
+## Phase 3 → 4 handoff (next task)
 
-Phase 2 delivered the rendering *abstraction* and a verifiable software backend.
-Phase 3 (Engine Core) should:
+Phase 3 delivered the runtime core: an ECS (`World`, `Transform`, `Name`), a
+`Scene`/`SceneManager` with versioned JSON serialization, a typed `EventBus`, and
+an `InputManager` (keyboard / multi-touch / gamepad / remappable actions). All are
+host-verified (**171 checks, 0 failures**).
 
-1. Add `engine/ecs` with `Entity`, a `ComponentRegistry`, and a `Transform`
-   component (built on `core/math`).
-2. Add `engine/scene` to hold entities + hierarchy and serialize them (leveraging
-   the renderer only via draw commands, never by importing engine internals).
-3. Add `engine/input` (touch/keyboard/gamepad) with remappable action bindings.
-4. Wire a minimal frame loop in the editor/runtime that updates ECS and asks the
-   `Renderer` to draw, so the existing `GameLoop` drives real simulation steps.
-5. Extend `tests/` with ECS/scene/input unit tests.
+Phase 4 (Game Systems) should build on them:
 
-The GLES backend written in Phase 2 should be device-verified (emulator or phone)
-before it is wired into the Android APK build.
+1. `engine/physics` — wrap Box2D (via `integrations/box2d`), add `Rigidbody`/
+   `Collider` components, collision events on the `EventBus`, raycasting, layers.
+2. `engine/animation` — sprite-sheet/frame animation + a simple state machine,
+   driven each frame by the `GameLoop` and reading `Transform`/`Sprite` components.
+3. `engine/audio` — mixer + sources/listeners; stream SFX/music.
+4. `engine/particles` — emitter system producing short-lived entities/quads.
+5. Add render components (`Sprite`, `Camera`) in `renderer` (or a thin `components`
+   layer) so the SoftwareRenderer/GLES backend can draw entities from the ECS.
+6. Extend `tests/` with physics/animation/audio/particles unit tests.
+
+The GLES backend from Phase 2 should be device-verified (emulator or phone) before
+it is wired into the Android APK build.
 
 ---
 

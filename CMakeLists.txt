@@ -33,6 +33,10 @@ option(NEXGEN_BUILD_TESTS "Build unit/integration tests" ON)
 # --- Engine modules ---------------------------------------------------------
 add_subdirectory(engine/core)
 add_subdirectory(engine/renderer)
+add_subdirectory(engine/ecs)
+add_subdirectory(engine/serialization)
+add_subdirectory(engine/scene)
+add_subdirectory(engine/input)
 
 # --- Tests ------------------------------------------------------------------
 if(NEXGEN_BUILD_TESTS)

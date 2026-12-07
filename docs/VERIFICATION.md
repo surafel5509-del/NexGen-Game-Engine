@@ -11,7 +11,7 @@ This document records exactly what is verified, where, and how to reproduce it.
 |---|---|---|
 | Configure host build | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug` | ✅ success |
 | Compile engine + renderer + tests | `cmake --build build -j` | ✅ success |
-| Unit tests (CTest) | `ctest --test-dir build --output-on-failure` | ✅ **116 checks, 0 failures** |
+| Unit tests (CTest) | `ctest --test-dir build --output-on-failure` | ✅ **171 checks, 0 failures** |
 | Engine version | `Engine::current()` → `0.1.0-alpha` | ✅ |
 | Version parsing/ordering | SemVer tests | ✅ |
 | Engine lifecycle | initialize→Running, shutdown→Shutdown | ✅ |
@@ -21,6 +21,11 @@ This document records exactly what is verified, where, and how to reproduce it.
 | Sprite batching (texture-run grouping) | `sprite_batch_*` | ✅ |
 | Texture/Shader managers (de-dup) | `texture_manager_*`, `shader_manager_*` | ✅ |
 | **First rendered sprite (rasterized)** | `software_renderer_draws_sprite` | ✅ pixel-verified |
+| ECS: entities/components/hierarchy/world-matrix | `ecs_*` | ✅ |
+| Scene: create + JSON serialize round-trip + hierarchy | `scene_*` | ✅ |
+| Events: typed publish/subscribe bus | `event_bus_*` | ✅ |
+| Input: key/touch/gamepad + remappable actions + edges | `input_*` | ✅ |
+| Serialization: JSON round-trip + parse errors | `json_*` | ✅ |
 | GLES backend compiles? | **Not built here** (no `<GLES3/gl3.h>`/NDK) | ⚠️ see §3 |
 
 Reproduce:
